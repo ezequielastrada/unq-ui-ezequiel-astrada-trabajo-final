@@ -1,4 +1,3 @@
-// components/WordChain.jsx
 import { Fragment } from "react";
 import { useGame } from "../hooks/useGame";
 

@@ -1,4 +1,3 @@
-// components/WordForm.jsx
 import { useState } from "react";
 import { useGame } from "../hooks/useGame";
 import { stripAccents } from "../utils/text";

@@ -1,4 +1,3 @@
-// components/GameOver.jsx
 import { useGame } from "../hooks/useGame";
 
 export default function GameOver() {
