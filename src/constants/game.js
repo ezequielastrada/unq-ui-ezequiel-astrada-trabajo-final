@@ -12,3 +12,6 @@ export const ERRORS = {
   API_FAILED: "No se pudo validar la palabra. Probá de nuevo.",
   wrongChain: (letter) => `La palabra debe empezar con la letra "${letter}".`,
 };
+
+export const LEADERBOARD_KEY = "palabras-encadenadas-leaderboard";
+export const LEADERBOARD_SIZE = 10;

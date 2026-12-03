@@ -2,6 +2,7 @@ import { createContext, useState, useEffect } from "react";
 import { wordExists } from "../services/wordApi";
 import { TURN_TIME, GAME_STATUS, ERRORS } from "../constants/game";
 import { stripAccents } from "../utils/text";
+import { useLeaderboard } from "../hooks/useLeaderboard";
 
 export const GameContext = createContext();
 
@@ -11,6 +12,7 @@ export function GameProvider({ children }) {
   const [status, setStatus] = useState(GAME_STATUS.IDLE);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const { entries: leaderboard, addScore } = useLeaderboard();
 
   const score = words.reduce((total, w) => total + w.length, 0);
 
@@ -18,15 +20,16 @@ export function GameProvider({ children }) {
     if (status !== GAME_STATUS.PLAYING) return;
     if (timeLeft === 0) {
       setStatus(GAME_STATUS.FINISHED);
+      addScore(score, words.length);
       return;
     }
     const id = setTimeout(() => setTimeLeft((t) => t - 1), 1000);
     return () => clearTimeout(id);
-  }, [status, timeLeft, words.length]);
+  }, [status, timeLeft, words.length, score, addScore]);
 
   const submitWord = async (rawWord) => {
     if (status === GAME_STATUS.FINISHED || loading) return;
-    const word = rawWord.trim().toLowerCase();
+    const word = rawWord.trim().toLowerCase(); // conserva la tilde
     if (!word) return;
 
     setError("");
@@ -50,7 +53,6 @@ export function GameProvider({ children }) {
         setError(ERRORS.NOT_FOUND);
         return;
       }
-
       setWords((prev) => [...prev, word]);
       setTimeLeft(TURN_TIME);
       setStatus(GAME_STATUS.PLAYING);
@@ -78,6 +80,7 @@ export function GameProvider({ children }) {
         status,
         error,
         loading,
+        leaderboard,
         submitWord,
         resetGame,
       }}

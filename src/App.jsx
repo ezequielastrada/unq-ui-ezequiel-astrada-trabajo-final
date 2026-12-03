@@ -1,10 +1,11 @@
 import { GameProvider } from "./context/GameContext";
 import { useGame } from "./hooks/useGame";
+import { GAME_STATUS } from "./constants/game";
 import GameInfo from "./components/GameInfo";
 import WordChain from "./components/WordChain";
 import WordForm from "./components/WordForm";
 import GameOver from "./components/GameOver";
-import { GAME_STATUS } from "./constants/game";
+import Leaderboard from "./components/Leaderboard";
 
 function Game() {
   const { status } = useGame();
@@ -14,6 +15,7 @@ function Game() {
       <GameInfo />
       <WordChain />
       {status === GAME_STATUS.FINISHED ? <GameOver /> : <WordForm />}
+      {status !== GAME_STATUS.PLAYING && <Leaderboard />}
     </main>
   );
 }
