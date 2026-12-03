@@ -1,0 +1,187 @@
+:root {
+  --bg1: #1b1035;
+  --bg2: #3b1d6e;
+  --card: #2a1a52;
+  --accent: #ffd23f;
+  --good: #3ddc97;
+  --bad: #ff4d6d;
+  --text: #f4f0ff;
+  --muted: #a99cd1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+}
+
+#root { width: 100%; max-width: 560px; }
+
+.game {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+h1 { margin: 0 0 20px; text-align: center; font-size: 1.8rem; }
+
+/* ---------- Puntaje y tiempo ---------- */
+.info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.stat-value { font-size: 2rem; font-weight: 800; color: var(--accent); }
+.stat-value.danger { color: var(--bad); animation: pulse 0.6s infinite alternate; }
+
+.timer {
+  grid-column: 1 / -1;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  background: var(--good);
+  border-radius: 999px;
+  transition: width 1s linear, background 0.3s;
+}
+.timer-fill.danger { background: var(--bad); }
+
+/* ---------- Cadena ---------- */
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 90px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 14px;
+  margin-bottom: 20px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 14px;
+}
+
+.chain.empty { justify-content: center; color: var(--muted); text-align: center; }
+
+.chip {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  animation: pop 0.3s ease;
+}
+
+.chip b { color: var(--accent); }
+.arrow { color: var(--muted); }
+
+/* ---------- Formulario ---------- */
+.hint { margin: 0 0 10px; text-align: center; color: var(--muted); }
+
+.hint-letter {
+  display: inline-block;
+  min-width: 32px;
+  padding: 2px 8px;
+  margin-left: 4px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg1);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.form-row { display: flex; gap: 10px; }
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  outline: none;
+}
+input:focus { border-color: var(--accent); }
+
+button {
+  padding: 14px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--bg1);
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+}
+button:hover:not(:disabled) { transform: translateY(-2px); }
+button:disabled { opacity: 0.5; cursor: wait; }
+
+.error {
+  margin: 12px 0 0;
+  padding: 10px;
+  text-align: center;
+  color: #fff;
+  background: var(--bad);
+  border-radius: 10px;
+  animation: shake 0.4s;
+}
+
+/* ---------- Fin de partida ---------- */
+.game-over { text-align: center; animation: pop 0.4s ease; }
+.game-over h2 { margin: 0 0 10px; color: var(--bad); }
+.final-score { margin: 0; font-size: 4rem; font-weight: 900; color: var(--accent); line-height: 1; }
+.final-label { margin: 0 0 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
+.final-words { margin-bottom: 18px; }
+
+/* ---------- Animaciones ---------- */
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .game { padding: 16px; }
+  h1 { font-size: 1.4rem; }
+  .form-row { flex-direction: column; }
+}
