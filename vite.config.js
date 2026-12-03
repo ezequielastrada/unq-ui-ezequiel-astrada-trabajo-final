@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "https://word-api-pied.vercel.app/",
+        target: "https://word-api-pied.vercel.app",
         changeOrigin: true,
       },
     },
