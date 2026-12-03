@@ -26,12 +26,16 @@ npm run dev
 
 Después abrí http://localhost:5173 en el navegador.
 
+Utiliza https://word-api-pied.vercel.app como API
+(modificar vite.config.js si desea cambiar de API)
+
 ## Tecnologías
 
 - React
 - Vite
 - Context API y custom hooks
 - CSS
+
 
 ## Autor
 
